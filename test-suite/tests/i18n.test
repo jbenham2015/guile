@@ -86,8 +86,17 @@
            (not (string-locale<? large large))))))
 
 
-(define mingw?
-  (string-contains %host-type "-mingw32"))
+;; | Type   | 8-bit default | 8-bit specific     | UTF-8      |
+;; +--------+---------------+--------------------+------------+
+;; | POSIX  | fr_FR         | fr_fr.iso88591     | fr_FR.utf8 |
+;; | Old MS | France_French | France_French.1252 | N/A        |
+;; | BCP 47 | fr-FR         | fr-FR.1252         | fr-FR.utf8 |
+;; +--------+---------------+--------------------+------------+
+;; Old MS is MinGW using deprecated MSVCRT C library.
+;; MinGW with UCRT C library prefers BCP 47 and can fall back to Old MS.
+(define old-ms?
+  (and (string-contains %host-type "-mingw32")
+       (not (defined? '%UCRT))))
 
 (define %french-locale-name
   (if mingw?
