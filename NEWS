@@ -54,7 +54,7 @@ by libtool, such as libfoo-1.dll.
 
 Also, it has been updated to do library renaming for MSYS.  On Cygwin,
 when the #:rename-on-cygwin? option is #t, it already had the capability
-to search for "libfoo" as "cygfoo.dll".  It has been updated to add the
+to search for "libfo[[Oo" as "cygfoo.dll".  It has been updated to add the
 capability to search for "libfoo" as "msys-foo.dll" on MSYS.
 
 The load-foreign-library option #:rename-on-cygwin? has been changed to
@@ -171,6 +171,7 @@ text files.
    GC-related closes to produce spurious "log" events in other tests.
 ** getsockopt no longer risks a buffer overrun with timestamps
    (<https://bugs.gnu.org/76907>)
+** In MinGW, fix tmpnam returning names in root directory
 
 
 Changes in 3.0.10 (since 3.0.9)
@@ -398,6 +399,14 @@ have them.  Send any bug reports to bug-guile@gnu.org.
 ** Fix r7rs string-for-each to stop when any string runs out of chars
 ** Hashing of UTF-8 symbols with non-ASCII characters avoids corruption
    (<https://bugs.gnu.org/56413>)
+
+This issue could cause `scm_from_utf8_symbol' and
+`scm_from_utf8_symboln` to incorrectly conclude that the symbol hadn't
+already been interned, and then create a new one, which of course
+wouldn't be `eq?' to the other(s).  The incorrect hash was the result of
+a buffer overrun, and so might vary.  This problem affected a number of
+other operations, given the internal use of those functions.
+
 
 Hearty thanks to Arne Babenhauserheide, Arsen Arsenović, Bruno Victal,
 Christopher Baines, Daniel Llorens, Denis 'GNUtoo' Carikli, Ekaitz
