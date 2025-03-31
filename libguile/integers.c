@@ -149,10 +149,10 @@ inum_magnitude (intptr_t i)
   return mag;
 }
 
-static inline scm_t_inum
+static inline scm_t_bits
 negative_inum (scm_t_bits mag)
 {
-  scm_t_inum i = ~mag + 1;
+  scm_t_bits i = ~mag + 1;
   ASSERT (i >= SCM_MOST_NEGATIVE_FIXNUM);
   return i;
 }
@@ -2038,7 +2038,7 @@ scm_integer_gcd_zi (struct scm_bignum *x, intptr_t y)
 #if SCM_I_FIXNUM_BIT > SCM_LONG_BIT
   if (y > ULONG_MAX)
     {
-      struct scm_bignum *y_bignum = inum_to_bignum (y);
+      struct scm_bignum *y_bignum = intptr_t_to_bignum (y);
       return scm_integer_gcd_zz (x, y_bignum);
     }
 #endif

@@ -95,12 +95,8 @@
 ;; Old MS is MinGW using deprecated MSVCRT C library.
 ;; MinGW with UCRT C library prefers BCP 47 and can fall back to Old MS.
 (define old-ms?
-<<<<<<< HEAD
   (and (string-contains %host-type "-mingw32")
        (not (defined? '%UCRT))))
-=======
-  (string-contains %host-type "-mingw32"))
->>>>>>> 8a3ba5975 (In i18n test, modify locale testing to focus on UTF-8)
 
 (define %french-locale-name
   (if old-ms?

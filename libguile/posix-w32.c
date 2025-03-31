@@ -35,14 +35,9 @@
 #include <io.h>
 #include <fcntl.h>
 
-<<<<<<< HEAD
 #include "gc.h"        /* for scm_*alloc, scm_strdup */
 #include "filename.h"
 #include "threads.h"   /* for scm_i_scm_pthread_mutex_lock */
-=======
-#include "gc.h"			/* for scm_*alloc, scm_strdup */
-#include "threads.h"		/* for scm_i_scm_pthread_mutex_lock */
->>>>>>> bbd90294d (Win32: add replacement for mkdtemp)
 
 #include "posix-w32.h"
 

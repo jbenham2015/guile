@@ -167,15 +167,6 @@ scm_i_latin1_string_hash (const char *str, size_t len)
 uintptr_t
 scm_i_utf8_string_hash (const char *str, size_t len)
 {
-  const uint8_t *end, *ustr = (const uint8_t *) str;
-  uintptr_t ret;
-
-  /* The length of the string in characters.  This name corresponds to
-     Jenkins' original name.  */
-  size_t length;
-
-  uint32_t a, b, c, u32;
-
   if (len == (size_t) -1)
     len = strlen (str);
 
@@ -431,11 +422,7 @@ SCM_DEFINE (scm_hashv, "hashv", 2, 0, 0,
 #define FUNC_NAME s_scm_hashv
 {
   uintptr_t sz = scm_to_unsigned_integer (size, 1, UINTPTR_MAX);
-<<<<<<< HEAD
-  return scm_from_ulong (scm_ihashv (key, sz));
-=======
   return scm_from_unsigned_integer (scm_ihashv (key, sz));
->>>>>>> 64dca4d57 (Store hashes as uintptr_t)
 }
 #undef FUNC_NAME
 
