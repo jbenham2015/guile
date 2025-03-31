@@ -115,7 +115,7 @@
                       (open-input-pipe "read line && echo $line")))))
        (display "hello\n" (cdr p2c))
        (force-output (cdr p2c))
-       (let ((result (eq? (read port)) 'hello))
+       (let ((result (eq? (read port) 'hello)))
          (close-port (cdr p2c))
          (close-pipe port)
          result)))

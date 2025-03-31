@@ -396,10 +396,12 @@
                 (with-error-to-port port
                   (lambda ()
                     (system* "sh" "-c" "echo bong >&2"))))))))
-
-      (delete-file file)
-      (and (zero? (status:exit-val status))
-           (get-string-all port))))
+      (let* ((input (get-string-all port))
+             (exitval (status:exit-val status)))
+        (close port)
+        (delete-file file)
+        (and (zero? exitval)
+             input))))
 
   (pass-if-equal "https://bugs.gnu.org/63024"
       0
@@ -458,7 +460,7 @@
 
   (pass-if-equal "wc with stdin and stdout redirects"
       "2\n"
-    (unless (defined? 'SIGPIPE)
+    (when mingw?
       ;; This test expects a closing pipe to kill the spawned process.
       (throw 'unsupported))
     (let* ((a+b (pipe))
