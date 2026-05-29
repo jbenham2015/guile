@@ -467,7 +467,7 @@ scm_subr_name (SCM subr)
 SCM
 scm_apply_subr (union scm_vm_stack_element *sp, uint32_t idx, ptrdiff_t nslots)
 {
-  SCM (*subr)() = subrs[idx];
+  SCM (*subr)(...) = (SCM(*)(...))(subrs[idx]);
 
 #define ARG(i) (sp[i].as_scm)
   switch (nslots - 1)
