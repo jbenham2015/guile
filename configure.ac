@@ -304,6 +304,9 @@ AC_ARG_WITH([64-calls],
      *-apple-darwin* )
        use_64_calls=no
        ;;
+     *-w64-mingw32* )
+       use_64_calls=no
+       ;;
      powerpc-ibm-aix* )
        use_64_calls=no
        ;;
