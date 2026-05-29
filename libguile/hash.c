@@ -47,9 +47,6 @@
 
 
 
-#ifndef floor
-extern double floor();
-#endif
 
 
 /* This hash function is originally from
