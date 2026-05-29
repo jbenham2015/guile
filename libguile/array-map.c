@@ -101,7 +101,7 @@ cindk (SCM ra, ssize_t *ve, int kend)
 int
 scm_ramapc (void *cproc_ptr, SCM data, SCM ra0, SCM lra, const char *what)
 {
-  int (*cproc) () = cproc_ptr;
+  int (*cproc) (SCM, ...) = cproc_ptr;
   SCM z, va0, lva, *plva;
   int k, kmax, kroll;
   ssize_t *vi, inc;
